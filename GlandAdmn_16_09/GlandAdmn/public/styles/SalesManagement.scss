@@ -1,0 +1,651 @@
+/* Sales Management Component Styles */
+@import './App.scss';
+
+
+
+
+
+/* Sales Management Component Styles */
+.sales-management {
+  padding: $space-lg;
+  color: $text-primary;
+  
+  .page-header {
+    margin-bottom: $space-xl;
+    
+    h2 {
+      margin-bottom: $space-xs;
+      color: $text-primary;
+      font-size: $text-3xl;
+    }
+    
+    p {
+      color: $text-secondary;
+      font-size: $text-lg;
+    }
+  }
+  
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: $space-xl;
+    
+    button {
+      background: none;
+      border: none;
+      padding: $space-md $space-lg;
+      color: $text-secondary;
+      cursor: pointer;
+      position: relative;
+      font-weight: 500;
+      transition: color $transition;
+      
+      &.active {
+        color: $text-primary;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: $accent;
+        }
+      }
+      
+      &:hover {
+        color: $text-primary;
+      }
+    }
+  }
+  
+  /* Products Section */
+  .products-section {
+    display: flex;
+    gap: $space-xl;
+    
+    .controls-panel {
+      flex: 0 0 320px;
+      background: $card-bg;
+      border-radius: $border-radius;
+      padding: $space-lg;
+      height: fit-content;
+      
+      .filters-row {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+        margin-bottom: $space-lg;
+        
+        .search-box {
+          input {
+            width: 100%;
+            padding: $space-md;
+            background: $secondary-bg;
+            border: 1px solid $border-color;
+            border-radius: $border-radius;
+            color: $text-primary;
+            
+            &:focus {
+              outline: none;
+              border-color: $accent;
+            }
+          }
+        }
+        
+        .filter-group {
+          select {
+            width: 100%;
+            padding: $space-md;
+            background: $secondary-bg;
+            border: 1px solid $border-color;
+            border-radius: $border-radius;
+            color: $text-primary;
+            
+            &:focus {
+              outline: none;
+              border-color: $accent;
+            }
+          }
+        }
+      }
+      
+      .selection-info {
+        padding: $space-md;
+        background: rgba($accent, 0.1);
+        border-radius: $border-radius;
+        margin-bottom: $space-lg;
+        
+        span {
+          display: block;
+          margin-bottom: $space-sm;
+          font-weight: 600;
+          color: $accent;
+        }
+        
+        .selection-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $space-sm;
+        }
+      }
+      
+      .sale-configuration {
+        h4 {
+          margin-bottom: $space-md;
+          color: $text-primary;
+        }
+        
+        .config-fields {
+          display: flex;
+          flex-direction: column;
+          gap: $space-md;
+          
+          .field-group {
+            label {
+              display: block;
+              margin-bottom: $space-xs;
+              font-weight: 600;
+              color: $text-primary;
+            }
+            
+            input, select {
+              width: 100%;
+              padding: $space-md;
+              background: $secondary-bg;
+              border: 1px solid $border-color;
+              border-radius: $border-radius;
+              color: $text-primary;
+              
+              &:focus {
+                outline: none;
+                border-color: $accent;
+              }
+            }
+            
+            .input-with-suffix, .input-with-prefix {
+              display: flex;
+              align-items: center;
+              
+              input {
+                border-radius: $border-radius 0 0 $border-radius;
+                margin: 0;
+              }
+              
+              span {
+                background: $secondary-bg;
+                padding: $space-md;
+                border: 1px solid $border-color;
+                border-left: none;
+                color: $text-secondary;
+              }
+            }
+            
+            .input-with-prefix {
+              input {
+                border-radius: 0 $border-radius $border-radius 0;
+              }
+              
+              span {
+                border-left: 1px solid $border-color;
+                border-right: none;
+                border-radius: $border-radius 0 0 $border-radius;
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .products-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: $space-lg;
+    }
+    
+    .product-card {
+      background: $card-bg;
+      border-radius: $border-radius;
+      overflow: hidden;
+      
+      .product-header {
+        padding: $space-lg;
+        border-bottom: 1px solid $border-color;
+        display: flex;
+        align-items: center;
+        gap: $space-md;
+        
+        .product-select {
+          input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: $accent;
+          }
+        }
+        
+        .product-info {
+          flex: 1;
+          
+          h4 {
+            margin: 0 0 $space-xs 0;
+            color: $text-primary;
+          }
+          
+          .product-meta {
+            display: flex;
+            gap: $space-md;
+            
+            .category, .sku {
+              font-size: $text-sm;
+              color: $text-secondary;
+            }
+          }
+        }
+        
+        .product-actions {
+          .btn-primary.sm {
+            padding: $space-xs $space-sm;
+            font-size: $text-sm;
+          }
+        }
+      }
+      
+      .variants-list {
+        padding: 0;
+      }
+      
+      .variant-item {
+        display: flex;
+        align-items: center;
+        padding: $space-md $space-lg;
+        border-bottom: 1px solid $border-color;
+        gap: $space-md;
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        &.on-sale {
+          background: rgba($success, 0.05);
+        }
+        
+        .variant-select {
+          input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: $accent;
+          }
+        }
+        
+        .variant-image {
+          width: 60px;
+          height: 60px;
+          border-radius: $border-radius;
+          overflow: hidden;
+          
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+        
+        .variant-details {
+          flex: 1;
+          
+          h5 {
+            margin: 0 0 $space-xs 0;
+            color: $text-primary;
+          }
+          
+          .price-info {
+            display: flex;
+            align-items: center;
+            gap: $space-sm;
+            margin-bottom: $space-xs;
+            
+            .original-price {
+              text-decoration: line-through;
+              color: $text-secondary;
+              font-size: $text-sm;
+            }
+            
+            .sale-price {
+              color: $success;
+              font-weight: 600;
+              
+              .discount-badge {
+                background: rgba($success, 0.2);
+                color: $success;
+                padding: 2px $space-xs;
+                border-radius: $border-radius-sm;
+                font-size: $text-xs;
+                margin-left: $space-xs;
+              }
+            }
+            
+            .current-price {
+              font-weight: 600;
+              color: $text-primary;
+            }
+          }
+          
+          .stock-info {
+            margin-bottom: $space-xs;
+            
+            .in-stock {
+              color: $success;
+              font-size: $text-sm;
+            }
+            
+            .low-stock {
+              color: $warning;
+              font-size: $text-sm;
+            }
+          }
+          
+          .sale-schedule {
+            small {
+              color: $text-secondary;
+              font-size: $text-xs;
+            }
+          }
+        }
+        
+        .variant-actions {
+          display: flex;
+          align-items: center;
+          gap: $space-sm;
+          
+          .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            
+            input {
+              opacity: 0;
+              width: 0;
+              height: 0;
+              
+              &:checked + .slider {
+                background-color: $success;
+              }
+              
+              &:checked + .slider:before {
+                transform: translateX(26px);
+              }
+            }
+            
+            .slider {
+              position: absolute;
+              cursor: pointer;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background-color: $color-gray-600;
+              transition: $transition;
+              border-radius: 34px;
+              
+              &:before {
+                position: absolute;
+                content: "";
+                height: 16px;
+                width: 16px;
+                left: 4px;
+                bottom: 4px;
+                background-color: white;
+                transition: $transition;
+                border-radius: 50%;
+              }
+            }
+          }
+          
+          .status-label {
+            font-size: $text-sm;
+            color: $text-secondary;
+          }
+        }
+      }
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: $space-xxl;
+      background: $card-bg;
+      border-radius: $border-radius;
+      
+      h4 {
+        margin-bottom: $space-sm;
+        color: $text-primary;
+      }
+      
+      p {
+        color: $text-secondary;
+      }
+    }
+  }
+  
+  /* Customers Section */
+  .customers-section {
+    .section-header {
+      margin-bottom: $space-lg;
+      
+      h3 {
+        color: $text-primary;
+        margin-bottom: $space-xs;
+      }
+      
+      p {
+        color: $text-secondary;
+      }
+    }
+    
+    .customers-table {
+      background: $card-bg;
+      border-radius: $border-radius;
+      overflow: hidden;
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        
+        th, td {
+          padding: $space-md $space-lg;
+          text-align: left;
+          color: $text-primary;
+        }
+        
+        th {
+          background: rgba($color-black, 0.5);
+          font-weight: 600;
+          border-bottom: 1px solid $border-color;
+        }
+        
+        tr {
+          border-bottom: 1px solid $border-color;
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          &:hover {
+            background: rgba($accent, 0.05);
+          }
+        }
+        
+        td {
+          .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: $text-xs;
+            font-weight: 600;
+            
+            &.viewed {
+              background: rgba($info, 0.2);
+              color: $info;
+            }
+            
+            &.purchased {
+              background: rgba($success, 0.2);
+              color: $success;
+            }
+            
+            &.notified {
+              background: rgba($warning, 0.2);
+              color: $warning;
+            }
+          }
+          
+          .cart-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: $space-xs;
+            
+            .cart-item-tag {
+              background: rgba($accent, 0.1);
+              color: $accent;
+              padding: 2px 8px;
+              border-radius: $border-radius-sm;
+              font-size: $text-xs;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  /* Button Styles */
+  .btn-primary, .btn-secondary, .btn-tertiary {
+    padding: $space-sm $space-md;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color $transition, transform $transition;
+    
+    &:hover {
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    &.sm {
+      padding: $space-xs $space-sm;
+      font-size: $text-sm;
+    }
+  }
+  
+  .btn-primary {
+    background: $accent;
+    color: white;
+    
+    &:hover {
+      background: darken($accent, 10%);
+    }
+  }
+  
+  .btn-secondary {
+    background: $secondary-bg;
+    color: $text-primary;
+    border: 1px solid $border-color;
+    
+    &:hover {
+      background: darken($secondary-bg, 5%);
+    }
+  }
+  
+  .btn-tertiary {
+    background: transparent;
+    color: $accent;
+    border: 1px solid $accent;
+    
+    &:hover {
+      background: rgba($accent, 0.1);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      
+      &:hover {
+        background: transparent;
+        transform: none;
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sales-management {
+    .products-section {
+      flex-direction: column;
+      
+      .controls-panel {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .sales-management {
+    padding: $space-md;
+    
+    .tabs {
+      flex-wrap: wrap;
+      
+      button {
+        padding: $space-sm $space-md;
+        font-size: $text-sm;
+      }
+    }
+    
+    .products-section {
+      .product-card {
+        .product-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: $space-sm;
+          
+          .product-actions {
+            align-self: stretch;
+            
+            .btn-primary.sm {
+              width: 100%;
+              text-align: center;
+            }
+          }
+        }
+        
+        .variant-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: $space-sm;
+          
+          .variant-actions {
+            align-self: stretch;
+            justify-content: space-between;
+          }
+        }
+      }
+    }
+    
+    .customers-section {
+      .customers-table {
+        overflow-x: auto;
+        
+        table {
+          min-width: 800px;
+        }
+      }
+    }
+  }
+}

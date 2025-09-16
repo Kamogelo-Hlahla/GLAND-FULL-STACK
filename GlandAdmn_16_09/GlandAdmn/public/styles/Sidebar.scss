@@ -1,0 +1,138 @@
+
+
+// styles/Sidebar.scss
+@import './App.scss';
+
+/* Sidebar Styles - Improved Structure */
+.sidebar {
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  position: fixed;
+  height: 100vh;
+  padding: $space-xl $space-lg;
+  transition: $transition;
+  z-index: 100;
+  border-right: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  
+  @media (max-width: 992px) {
+    width: 80px;
+    padding: 0;
+    
+    .sidebar-header {
+      padding: 0 0 $space-lg 0;
+      justify-content: center;
+    }
+    
+    .logo span {
+      display: none;
+    }
+    
+    .logo i {
+      margin-right: 0;
+    }
+    
+    .menu-category, .menu-item span {
+      display: none;
+    }
+    
+    .menu-item {
+      justify-content: center;
+      padding: $space-md;
+      margin: $space-xs 0;
+    }
+    
+    .menu-item i {
+      margin-right: 0;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    transform: translateX(-100%);
+    padding: 0;
+    
+    &.active {
+      transform: translateX(0);
+      width: $sidebar-width;
+      padding: $space-xl $space-lg;
+      
+      .logo span {
+        display: inline;
+      }
+      
+      .menu-category, 
+      .menu-item span {
+        display: block;
+      }
+      
+      .menu-item {
+        justify-content: flex-start;
+      }
+      
+      .menu-item i {
+        margin-right: $space-md;
+      }
+    }
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  padding: 0 $space-md $space-xl $space-md;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: $space-lg;
+}
+
+.logo {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.5px;
+  
+  i {
+    margin-right: $space-md;
+    font-size: $text-2xl;
+  }
+}
+
+.menu-category {
+  font-size: $text-xs;
+  text-transform: uppercase;
+  color: $text-secondary;
+  padding: $space-xl $space-md $space-sm $space-md;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: $space-md;
+  margin: $space-xs 0;
+  border-radius: $border-radius;
+  color: $text-secondary;
+  transition: $transition;
+  cursor: pointer;
+  font-weight: 500;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+  }
+  
+  &.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+  }
+  
+  i {
+    margin-right: $space-md;
+    font-size: $text-lg;
+    width: 24px;
+    text-align: center;
+  }
+}
